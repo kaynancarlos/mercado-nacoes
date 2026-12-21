@@ -1,0 +1,14 @@
+{
+  "name": "Mercado Nações",
+  "short_name": "Mercado Nações",
+  "description": "Supermercado em Americana e Santa Bárbara d'Oeste. Ofertas toda semana no grupo do WhatsApp.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#062a17",
+  "theme_color": "#062a17",
+  "icons": [
+    { "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
