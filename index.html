@@ -384,6 +384,69 @@ footer{background:var(--pine);color:rgba(255,255,255,.75);padding:60px 0 34px;fo
 .ft-nap{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:40px;font-size:.88rem;line-height:1.6}
 .ft-nap b{color:#fff;font-weight:600;display:block;margin-bottom:4px}
 @media(max-width:960px){.faq-grid{grid-template-columns:1fr;gap:30px}.ft-nap{grid-template-columns:1fr}}
+
+/* ===== ajustes de celular ===== */
+.lbl-short{display:none}
+@media(max-width:600px){
+  .wrap{width:calc(100vw - 36px)}
+  .nav{padding:12px 0}
+  .brand-mark{width:42px;height:42px}
+  .brand-txt b{font-size:1.45rem}
+  .nav .btn-sm{padding:10px 14px;font-size:.85rem;gap:8px}
+  .nav .btn-sm .lbl-long{display:none}
+  .nav .btn-sm .lbl-short{display:inline}
+  .hero-in{padding:104px 0 48px}
+  .hero-place{font-size:.85rem;align-items:flex-start;max-width:72%}
+  .hero-place i{margin-top:6px;flex:none}
+  .hero h1{font-size:clamp(3.2rem,15vw,4.4rem)}
+  .hero-sub{font-size:1rem}
+  .tag-wrap{justify-self:center;margin:46px 0 20px}
+  .ptag{width:min(270px,80vw)}
+  .ptag .burst{left:auto;right:-18px;bottom:-30px;width:88px;height:88px}
+  .ptag .burst span{font-size:1.1rem}
+  .strip-item{font-size:1.5rem;padding:10px 18px;gap:18px}
+  .strip-item svg{width:22px;height:22px}
+  .sec-pad{padding:80px 0}
+  .h2{font-size:clamp(2.6rem,12vw,3.4rem)}
+  .lead{font-size:1rem}
+  .step{grid-template-columns:40px 1fr;gap:12px}
+  .step .n{font-size:2.4rem}
+  .step h3{font-size:1.6rem}
+  .dep-head{margin-bottom:36px}
+  .dep-row{padding:14px 2px}
+  .dep-row h3{font-size:clamp(2.1rem,10vw,2.8rem)}
+  .dep-row .lj{transform:translateY(-.3em);font-size:.68rem;padding:3px 8px;margin-left:8px}
+  .store-grid{margin-top:40px;border-radius:22px}
+  .store{padding:30px 22px;gap:20px}
+  .store .num{font-size:5rem;right:18px;top:24px;opacity:.6}
+  .store h3{font-size:2.3rem;padding-right:56px}
+  .store dl{grid-template-columns:1fr;gap:2px 0}
+  .store dt{margin-top:10px}
+  .store .acts .btn{flex:1 1 auto;justify-content:center}
+  .store .acts .btn-zap{flex-basis:100%}
+  .qa summary{padding:20px 2px}
+  .qa h3{font-size:1.45rem}
+  .final .burst{width:86px;height:86px;right:4%;top:18px}
+  .final .burst span{font-size:1rem}
+  .final .h2{font-size:clamp(3rem,14vw,4rem);margin-top:40px}
+  .final .btn-zap{font-size:1rem;padding:18px 24px;width:100%;justify-content:center}
+  .ft-links{gap:12px 18px}
+  .ft-bottom{flex-direction:column;gap:8px}
+  .fab{width:54px;height:54px;right:14px;bottom:14px}
+  .fab svg{width:28px}
+  .gm-opt{padding:14px;gap:12px}
+  .gm-opt b{font-size:1.45rem}
+  .gm-opt small{font-size:.8rem}
+  .countdown{gap:8px}
+  .countdown b{font-size:1.9rem}
+  [data-theme="natal"] .props .prop:nth-child(1){right:-6%!important;--w:21vw!important;--str:66px!important}
+  [data-theme="natal"] .props .prop:nth-child(2){display:none}
+  [data-theme="natal"] .props .prop:nth-child(5){display:none}
+  [data-theme="normal"] .props .prop:nth-child(1){right:-12%!important;top:11%!important;--w:30vw!important}
+  [data-theme="normal"] .props .prop:nth-child(2){display:none}
+}
+/* o botão flutuante some quando o rodapé ou o chamado final aparecem */
+.fab.off{transform:scale(0)}
 </style>
 </head>
 <body>
@@ -410,7 +473,7 @@ footer{background:var(--pine);color:rgba(255,255,255,.75);padding:60px 0 34px;fo
       <a href="#setores"><span data-show="normal">Setores</span><span data-show="natal">Ceia de Natal</span></a>
       <a href="#lojas">Nossas lojas</a>
     </div>
-    <a class="btn btn-zap btn-sm js-grupo" target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg>Entrar no grupo</a>
+    <a class="btn btn-zap btn-sm js-grupo" target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg><span class="lbl-long">Entrar no grupo</span><span class="lbl-short">Ofertas</span></a>
   </div>
 </nav>
 
@@ -768,6 +831,7 @@ if(!MOBILE && !REDUCED) document.querySelectorAll('.js-mag').forEach(b=>{
   addEventListener('scroll',()=>{ const y=scrollY;
     nav.classList.toggle('solid',y>40); nav.classList.toggle('hide',y>last&&y>500); last=y;
     fab.classList.toggle('on',y>innerHeight*.7);
+    const fin=document.querySelector('.final'); if(fin){ const r=fin.getBoundingClientRect(); fab.classList.toggle('off',r.top<innerHeight*.85); }
   },{passive:true});
 })();
 
